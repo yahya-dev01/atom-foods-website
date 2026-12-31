@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atom Foods — Taste the Blast</title>
+  <meta name="description" content="Atom Foods by Atom Studios: page-by-page food ordering with realistic food, pizza cutting, packing and delivery tracking." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand brand-button" type="button" data-go="home" aria-label="Atom Foods home">
+      <img class="brand-logo" src="assets/logo.jpg" alt="Atom Foods logo" />
+      <span>ATOM<br><small>FOODS</small></span>
+    </button>
+    <nav class="nav" aria-label="Pages">
+      <button type="button" data-go="home">Home</button>
+      <button type="button" data-go="menu">Menu</button>
+      <button type="button" data-go="offers">Offers</button>
+      <button type="button" data-go="tray">Tray</button>
+      <button type="button" data-go="admin">Admin</button>
+    </nav>
+    <button class="order-pill" id="openTrayTop" type="button">Tray <span id="cartCount">0</span></button>
+  </header>
+
+  <div class="stepbar" aria-label="Order progress">
+    <span data-step="home">1 Home</span>
+    <span data-step="menu">2 Menu</span>
+    <span data-step="detail">3 Customize</span>
+    <span data-step="tray">4 Tray</span>
+    <span data-step="checkout">5 Checkout</span>
+    <span data-step="packing">6 Packing</span>
+    <span data-step="delivery">7 Delivery</span>
+  </div>
+
+  <main>
+    <!-- PAGE 1: HOME -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <img class="hero-logo" src="assets/logo.jpg" alt="Atom Foods by Atom Studios realistic logo" />
+          <p class="eyebrow">Atom Studios presents</p>
+          <h1><span>ATOM</span><span>FOODS</span></h1>
+          <p class="hero-line">You can almost taste this website.</p>
+          <p class="hero-sub">Page by page ordering. Pick food, customize it, pack it in the Atom bag, then watch it come to you.</p>
+          <div class="hero-actions">
+            <button class="btn primary" type="button" data-go="menu">Start ordering →</button>
+            <button class="btn ghost" type="button" data-go="offers">See offers</button>
+          </div>
+        </div>
+        <div class="hero-stage" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="food-card burger-card"><img src="assets/burger.jpg" alt="" /><strong>Atom Blast Burger</strong><small>₹249</small></div>
+          <div class="food-card pizza-card"><img src="assets/pizza.jpg" alt="" /><strong>Coastal Pizza</strong><small>₹399</small></div>
+          <div class="food-card fries-card"><img src="assets/fries-cola.jpg" alt="" /><strong>Fryday Fries</strong><small>₹129</small></div>
+          <div class="hero-badge">OPEN<br>11 AM – 2 AM</div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-label="Highlights">
+        <span>🔥 Fryday every day</span><span>🌊 Coastal specials</span><span>⚛️ Atom-sized portions</span><span>🛵 Hot delivery</span>
+      </div>
+
+      <section class="section category-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow dark">Step 1</p>
+            <h2>Enna saapda poringa?</h2>
+            <p class="muted">Choose a category. Next page opens only for that food.</p>
+          </div>
+        </div>
+        <div class="category-grid">
+          <button class="category-card" type="button" data-category="burger"><img src="assets/burger.jpg" alt="Burgers" /><strong>Burger</strong><span>Big, juicy, cheesy</span></button>
+          <button class="category-card" type="button" data-category="pizza"><img src="assets/pizza.jpg" alt="Pizza" /><strong>Pizza</strong><span>Cut your own pieces</span></button>
+          <button class="category-card" type="button" data-category="bucket"><img src="assets/bucket.jpg" alt="Chicken bucket" /><strong>Bucket</strong><span>Crispy family pack</span></button>
+          <button class="category-card" type="button" data-category="fries"><img src="assets/fries-cola.jpg" alt="Fries and cola" /><strong>Fries & Drinks</strong><span>Golden + chilled</span></button>
+        </div>
+      </section>
+    </section>
+
+    <!-- PAGE 2: MENU -->
+    <section class="page" id="page-menu">
+      <section class="section menu-section page-section">
+        <button class="back-btn" type="button" data-go="home">← Back</button>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow dark">Step 2 • Menu page</p>
+            <h2 id="menuTitle">Pick your blast.</h2>
+            <p class="muted">Tap a food to open its own customize page.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter menu">
+            <button class="filter active" data-filter="all" type="button">All</button>
+            <button class="filter" data-filter="burger" type="button">Burger</button>
+            <button class="filter" data-filter="pizza" type="button">Pizza</button>
+            <button class="filter" data-filter="bucket" type="button">Bucket</button>
+            <button class="filter" data-filter="fries" type="button">Fries</button>
+            <button class="filter" data-filter="drink" type="button">Drinks</button>
+          </div>
+        </div>
+        <div id="menuGrid" class="menu-grid"></div>
+        <div class="page-actions">
+          <button class="btn dark" type="button" data-go="offers">Offers page →</button>
+          <button class="btn primary" type="button" data-go="tray">Go to tray →</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- PAGE 3: ITEM DETAIL / CUSTOMIZE -->
+    <section class="page" id="page-detail">
+      <section class="section detail-section page-section">
+        <button class="back-btn" type="button" data-go="menu">← Back to menu</button>
+        <div class="detail-layout">
+          <div class="detail-photo-card">
+            <img id="detailImage" src="assets/burger.jpg" alt="Selected food" />
+            <div class="detail-price-badge" id="detailPrice">₹249</div>
+          </div>
+          <div class="detail-panel">
+            <p class="eyebrow dark">Step 3 • Customize page</p>
+            <h2 id="detailName">Atom Blast Burger</h2>
+            <p id="detailDesc" class="muted"></p>
+
+            <div class="option-group">
+              <h3>Size</h3>
+              <div class="chip-row" id="sizeOptions">
+                <button class="chip active" type="button" data-size="Regular" data-extra="0">Regular</button>
+                <button class="chip" type="button" data-size="Large" data-extra="70">Large +₹70</button>
+                <button class="chip" type="button" data-size="Atom XL" data-extra="130">Atom XL +₹130</button>
+              </div>
+            </div>
+
+            <div class="option-group">
+              <h3>Spice level</h3>
+              <div class="chip-row" id="spiceOptions">
+                <button class="chip" type="button" data-spice="Mild">Mild</button>
+                <button class="chip active" type="button" data-spice="Medium">Medium</button>
+                <button class="chip" type="button" data-spice="Atom Hot">Atom Hot 🔥</button>
+              </div>
+            </div>
+
+            <div class="option-group">
+              <h3>Extras</h3>
+              <label class="check-row"><input type="checkbox" id="extraCheese" /> Extra cheese +₹49</label>
+              <label class="check-row"><input type="checkbox" id="extraSauce" /> Extra Atom sauce +₹29</label>
+              <label class="check-row"><input type="checkbox" id="extraDip" /> Extra dip +₹39</label>
+            </div>
+
+            <div class="qty-large">
+              <span>Quantity</span>
+              <div class="qty">
+                <button type="button" id="detailDec">−</button>
+                <strong id="detailQty">1</strong>
+                <button type="button" id="detailInc">+</button>
+              </div>
+            </div>
+
+            <button class="btn primary wide" id="addCustomized" type="button">Add to tray</button>
+            <p id="detailMessage" class="checkout-message" role="status"></p>
+          </div>
+        </div>
+
+        <div class="pizza-studio" id="pizzaStudio" hidden>
+          <div>
+            <p class="eyebrow dark">Pizza special</p>
+            <h2>Neengale cut pannunga bro 🔪</h2>
+            <p class="muted">Choose how many pieces you want, then press the knife button or drag across the pizza. Your cut style saves with the order.</p>
+            <div class="chip-row" id="sliceOptions">
+              <button class="chip" type="button" data-slices="4">4 pieces</button>
+              <button class="chip active" type="button" data-slices="6">6 pieces</button>
+              <button class="chip" type="button" data-slices="8">8 pieces</button>
+              <button class="chip" type="button" data-slices="12">12 pieces</button>
+            </div>
+            <button class="btn primary" id="cutPizzaBtn" type="button">🔪 Cut pizza</button>
+            <p id="cutMessage" class="checkout-message" role="status"></p>
+          </div>
+          <div class="pizza-cutter" id="pizzaCutter" aria-label="Interactive pizza cutter">
+            <img src="assets/pizza.jpg" alt="Pizza to cut" draggable="false" />
+            <svg id="cutLines" viewBox="0 0 100 100" aria-hidden="true"></svg>
+            <div class="knife" id="knife">🔪</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- PAGE: OFFERS -->
+    <section class="page" id="page-offers">
+      <section class="section offers-section page-section">
+        <div class="offer-copy">
+          <button class="back-btn light" type="button" data-go="home">← Back</button>
+          <p class="eyebrow">Offers page</p>
+          <h2>Bucket list,<br>but make it lunch.</h2>
+          <p>Family bucket + fries + 2 drinks. One tray, full table happy.</p>
+          <button class="btn primary" id="addCombo" type="button">Add combo — ₹549</button>
+          <div class="page-actions left">
+            <button class="btn ghost" type="button" data-go="menu">Menu page</button>
+            <button class="btn ghost" type="button" data-go="tray">Tray page →</button>
+          </div>
+        </div>
+        <div class="bucket-visual">
+          <img class="bucket-photo" src="assets/bucket.jpg" alt="Atom crispy chicken bucket" />
+          <div class="bucket-badge">ATOM<br>BUCKET<br><span>₹549</span></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- PAGE 4: TRAY -->
+    <section class="page" id="page-tray">
+      <section class="section tray-section page-section">
+        <button class="back-btn" type="button" data-go="menu">← Back to menu</button>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow dark">Step 4 • Tray page</p>
+            <h2>Pile it up.</h2>
+            <p class="muted">Check your tray, weight and total before checkout.</p>
+          </div>
+          <button class="btn dark" id="clearTray" type="button">Clear tray</button>
+        </div>
+
+        <div class="tray-layout">
+          <div class="scale-card">
+            <div class="scale-plate" id="scalePlate"><span id="scaleEmoji">🍽️</span></div>
+            <div class="scale-base"><div class="dial"><span id="dialNeedle"></span></div></div>
+            <p class="scale-readout"><strong id="trayWeight">0 g</strong><span>total food weight</span></p>
+          </div>
+
+          <div class="receipt-card">
+            <h3>Your tray</h3>
+            <div id="trayItems" class="tray-items"></div>
+            <div class="totals">
+              <span>Subtotal</span><strong id="subtotal">₹0</strong>
+              <span>Delivery</span><strong id="deliveryFee">₹0</strong>
+              <span class="grand">Total</span><strong class="grand" id="grandTotal">₹0</strong>
+            </div>
+            <button class="btn primary wide" id="goCheckout" type="button">Checkout page →</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- PAGE 5: CHECKOUT -->
+    <section class="page" id="page-checkout">
+      <section class="section checkout-section page-section">
+        <div class="checkout-copy">
+          <button class="back-btn light" type="button" data-go="tray">← Back to tray</button>
+          <p class="eyebrow">Step 5 • Checkout page</p>
+          <h2>Where does<br>it land?</h2>
+          <p>Demo checkout. After this, you will see your food packed into the Atom bag.</p>
+          <div class="checkout-summary" id="checkoutSummary"></div>
+        </div>
+        <form id="checkoutForm" class="checkout-form">
+          <label>Name<input name="name" autocomplete="name" placeholder="Your name" required /></label>
+          <label>Phone<input name="phone" autocomplete="tel" inputmode="tel" placeholder="98765 43210" required /></label>
+          <label>Address<textarea name="address" autocomplete="street-address" placeholder="12 Lake View Road" required></textarea></label>
+          <label>Payment
+            <select name="payment">
+              <option>Cash on delivery</option>
+              <option>UPI on delivery</option>
+              <option>Card on delivery</option>
+            </select>
+          </label>
+          <button class="btn primary wide" type="submit">Place order → Packing page</button>
+          <p id="checkoutMessage" class="checkout-message" role="status"></p>
+        </form>
+      </section>
+    </section>
+
+    <!-- PAGE 6: PACKING -->
+    <section class="page" id="page-packing">
+      <section class="section packing-section page-section">
+        <p class="eyebrow dark">Step 6 • Packing page</p>
+        <h2>Atom bag-la pack aagudhu…</h2>
+        <p class="muted" id="packingOrderText">Your order is being packed.</p>
+
+        <div class="packing-stage">
+          <div class="packing-items" id="packingItems"></div>
+          <div class="atom-bag" id="atomBag">
+            <div class="bag-handle"></div>
+            <img src="assets/logo.jpg" alt="Atom Foods bag logo" />
+            <strong>ATOM FOODS</strong>
+            <span id="bagStatus">Packing…</span>
+          </div>
+        </div>
+
+        <div class="progress-track"><span id="packingProgress"></span></div>
+        <div class="page-actions center">
+          <button class="btn primary" id="goDelivery" type="button" disabled>Out for delivery →</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- PAGE 7: DELIVERY -->
+    <section class="page" id="page-delivery">
+      <section class="section delivery-section page-section">
+        <p class="eyebrow dark">Step 7 • Delivery page</p>
+        <h2>Out for delivery 🛵</h2>
+        <p class="muted" id="deliveryOrderText">Your Atom bag is on the way.</p>
+
+        <div class="delivery-map" aria-label="Delivery route">
+          <div class="map-road"></div>
+          <div class="map-pin shop">🏪<span>Atom Foods</span></div>
+          <div class="map-pin home">🏠<span>You</span></div>
+          <div class="rider" id="rider">🛵</div>
+        </div>
+
+        <div class="delivery-status">
+          <article class="done"><strong>✓</strong><span>Order placed</span></article>
+          <article class="done"><strong>✓</strong><span>Packed in Atom bag</span></article>
+          <article class="active" id="statusRiding"><strong>🛵</strong><span>Out for delivery</span></article>
+          <article id="statusDelivered"><strong>🎉</strong><span>Delivered</span></article>
+        </div>
+
+        <p class="eta">ETA: <strong id="etaText">12 min</strong></p>
+        <div class="page-actions center">
+          <button class="btn primary" id="simulateDelivery" type="button">Simulate delivery</button>
+          <button class="btn dark" type="button" data-go="home">Order again</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- PAGE: ADMIN -->
+    <section class="page" id="page-admin">
+      <section class="section admin-section page-section">
+        <button class="back-btn" type="button" data-go="home">← Back</button>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow dark">Admin page</p>
+            <h2>Kitchen board.</h2>
+          </div>
+          <button class="btn dark" id="clearOrders" type="button">Clear demo orders</button>
+        </div>
+        <div class="admin-stats">
+          <article><strong id="statOrders">0</strong><span>Orders</span></article>
+          <article><strong id="statRevenue">₹0</strong><span>Demo revenue</span></article>
+          <article><strong id="statItems">0</strong><span>Items sold</span></article>
+        </div>
+        <div id="ordersList" class="orders-list"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <strong>ATOM FOODS</strong>
+    <span>By Atom Studios • Coastal Vegans universe • Page-by-page ordering</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
